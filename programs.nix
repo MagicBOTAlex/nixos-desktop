@@ -11,6 +11,8 @@
     screen
     nixfmt-tree
     ffmpeg
+    bitwarden-desktop
+    slack
 
     ### Desktop programs
     wl-clipboard
@@ -124,6 +126,7 @@
     "segger-jlink-qt4-874"
     "qtwebengine-5.15.19"
     "segger-jlink-qt4-952"
+    "segger-jlink-qt4-970"
   ];
 
   programs.nix-ld.enable = true;

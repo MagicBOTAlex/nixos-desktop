@@ -20,7 +20,7 @@
     kernelParams = [
       "amd_iommu=on"
       "iommu=pt"
-      "amd_pstate=disactive"
+      "amd_pstate=active"
     ];
   };
 

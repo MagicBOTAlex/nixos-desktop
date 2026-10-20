@@ -1,4 +1,9 @@
-{ pkgs, fetchurl, ... }:
+{
+  lib,
+  pkgs,
+  fetchurl,
+  ...
+}:
 let
   orcaLogo = pkgs.fetchurl {
     url = "https://raw.githubusercontent.com/SoftFever/OrcaSlicer/main/resources/images/OrcaSlicer.png";
@@ -132,8 +137,55 @@ let
     ];
     terminal = false;
   };
+
+  harmonyos-sans-sc = pkgs.stdenvNoCC.mkDerivation {
+    pname = "harmonyos-sans-sc";
+    version = "unstable-2023-07-28";
+
+    src = pkgs.fetchFromGitHub {
+      owner = "ajacocks";
+      repo = "harmonyos-sans-font";
+      # Target commit that contains the font files
+      rev = "33172a5f6b9122f2310a6a26c64f7f64e38a8456";
+      hash = "sha256-b29XpkGkwIp+LjBOSQfv/gUCKm6nKSv/rJ1GYwI4PdA=";
+    };
+
+    installPhase = ''
+      runHook preInstall
+
+      install -d -m 0755 "$out/share/fonts/truetype"
+
+      # Match and install only SC Regular and Bold TTF files across repo subdirectories
+      find . -type f \( \
+        -name "*HarmonyOS_Sans_SC_Regular.ttf" -o \
+        -name "*HarmonyOS_Sans_SC_Bold.ttf" \
+      \) -exec install -m 0644 -t "$out/share/fonts/truetype" {} +
+
+      runHook postInstall
+    '';
+
+    meta = with lib; {
+      description = "HarmonyOS Sans SC (Regular and Bold)";
+      license = licenses.unfree;
+      platforms = platforms.all;
+    };
+  };
 in
 {
+  fonts = {
+    fontDir.enable = true;
+
+    packages = with pkgs; [
+      # Custom derivation (HarmonyOS Sans SC Regular & Bold)
+      harmonyos-sans-sc
+
+      # Official nixpkgs: NanumGothic (Regular, Bold, ExtraBold)
+      nanum
+
+      google-fonts
+    ];
+  };
+
   environment.systemPackages = with pkgs; [
     # pkgs.freecad
     # (pkgs.callPackage ./customPackages/freecad/freecad.nix { })

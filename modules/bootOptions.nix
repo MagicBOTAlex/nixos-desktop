@@ -11,6 +11,20 @@ in
 {
   config = lib.mkMerge [
     {
+      systemd.services."force-ntsync" = {
+        enable = true;
+        description = "Modprobe ntsync";
+        before = [ "flannel.service" ];
+        wantedBy = [
+          "multi-user.target"
+          "flannel.service"
+        ];
+
+        script = ''
+          ${pkgs.kmod}/bin/modprobe ntsync
+        '';
+      };
+
       hardware.enableRedistributableFirmware = true;
       boot.initrd.kernelModules = [ "amdgpu" ];
       # Silent, seamless handoff from GRUB/Plymouth to userspace.
