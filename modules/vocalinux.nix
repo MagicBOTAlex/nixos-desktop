@@ -2,14 +2,76 @@
 {
   flake.modules.nixos.vocalinux = { ... }:
 
-{
-  # Offline voice dictation (whisper.cpp). Package comes from the vocalinux
-  # flake input; the module also enables hardware.uinput.
-  programs.vocalinux.enable = true;
+  {
+    # Offline voice dictation (whisper.cpp, VAD-streamed chunks). Package comes
+    # from the vocalinux flake input; the module also enables hardware.uinput.
+    programs.vocalinux.enable = true;
 
-  # Wayland needs evdev for the global hotkey, so the user must be able to
-  # read /dev/input/event* (ydotool/uinput groups are set in ./ydotool.nix).
-  users.users.botmain.extraGroups = [ "input" ];
-}
-;
+    # Text injection uses ydotool (see ./ydotool.nix), so no /dev/input access
+    # is needed: activation goes through the KDE global shortcut below and the
+    # internal evdev hotkey listener is disabled in the seeded config.
+    users.users.botmain.extraGroups = [ "input" ];
+  };
+
+  # Alt+D toggles dictation. The command talks to the running tray app over
+  # D-Bus (`vocalinux --toggle`), so no keyboard device access is required.
+  flake.modules.homeManager.vocalinux =
+    { pkgs, lib, inputs, ... }:
+    let
+      voiceSettings = {
+        speech_recognition = {
+          engine = "whisper_cpp";
+          language = "auto";
+          # streamed locally by whisper.cpp with VAD segmenting
+          whisper_cpp_model_size = "small";
+          whisper_cpp_model_variant = "";
+          vad_sensitivity = 3;
+          silence_timeout = 1.2;
+          max_segment_seconds = 90;
+        };
+        shortcuts = {
+          # handled by Plasma, not by the app's evdev listener
+          disable_internal_hotkey = true;
+          mode = "toggle";
+        };
+        text_injection = {
+          backend = "ydotool";
+          auto_capitalize = true;
+          append_trailing_space = true;
+        };
+        sound_effects = {
+          enabled = true;
+        };
+        general = {
+          autostart = true;
+        };
+        ui = {
+          start_minimized = true;
+          show_overlay = true;
+          show_notifications = true;
+        };
+        history = {
+          enabled = true;
+          max_items = 10;
+          persist = false;
+        };
+      };
+      voiceConfigFile = pkgs.writeText "vocalinux-config.json" (builtins.toJSON voiceSettings);
+    in
+    {
+      programs.plasma.hotkeys.commands."vocalinux-toggle" = {
+        name = "Dictation (vocalinux)";
+        key = "Alt+D";
+        command = "${inputs.vocalinux.packages.${pkgs.stdenv.hostPlatform.system}.vocalinux}/bin/vocalinux --toggle";
+      };
+
+      # Seed the config only when absent: vocalinux rewrites config.json when
+      # settings change, and a store symlink would make those saves fail.
+      home.activation.vocalinuxSeedConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run mkdir -p "$HOME/.config/vocalinux"
+        if [ ! -e "$HOME/.config/vocalinux/config.json" ]; then
+          run cp ${voiceConfigFile} "$HOME/.config/vocalinux/config.json"
+        fi
+      '';
+    };
 }
