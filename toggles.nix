@@ -1,7 +1,7 @@
 {
   vr.enable = true; # baller
   vscode.enable = true;
-  wezterm.enable = true;
+  ptyxis.enable = true;
 
   chinese-keyboard.enable = true;
 

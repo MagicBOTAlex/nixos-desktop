@@ -3,7 +3,6 @@
     # get pinned version of nixpkgs. update with `nix flake update nixpkgs` or `nix flake update` for all inputs
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-xr.url = "github:nix-community/nixpkgs-xr";
-    flatpaks.url = "github:in-a-dil-emma/declarative-flatpak/latest";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel";
 
@@ -34,6 +33,8 @@
     nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-25.11";
     alice-vision-pr.url = "github:NixOS/nixpkgs/pull/256115/head";
 
+    ptyxis.url = "github:MagicBOTAlex/ptyxis-extended";
+
     android-nixpkgs.url = "github:tadfisher/android-nixpkgs";
     impermanence.url = "github:nix-community/impermanence";
 
@@ -43,6 +44,16 @@
     };
 
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+
+    vocalinux = {
+      url = "github:VocaHQ/vocalinux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    semantra = {
+      url = "github:MagicBOTAlex/semantra";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs =
     {
@@ -52,33 +63,21 @@
       spicetify-nix,
       nixpkgs,
       nixpkgs-stable,
-      flatpaks,
       chaotic,
       nix-cachyos-kernel,
       minemouth,
       alice-vision-pr,
       android-nixpkgs,
       impermanence,
+      vocalinux,
       ...
     }@inputs:
     let
       flake-overlays = [
+        # sddm-theme-minesddm still references libsForQt5.layer-shell-qt.
         (final: prev: {
-          libsForQt5 = (prev.libsForQt5 or { }) // {
+          libsForQt5 = prev.libsForQt5 // {
             layer-shell-qt = prev.kdePackages.layer-shell-qt;
-            libsForQt5 = prev.libsForQt5 // {
-              qt5 = prev.libsForQt5.qt5 // {
-                qtwebengine = prev.libsForQt5.qt5.qtwebengine.overrideAttrs (old: {
-                  postPatch = (old.postPatch or "") + ''
-                    target="src/3rdparty/chromium/third_party/perfetto/include/perfetto/ext/tracing/core/trace_packet.h"
-                    if [ -f "$target" ] && ! grep -q '^#include <cstdint>$' "$target"; then
-                    sed -i '/^#include "perfetto\/ext\/tracing\/core\/slice\.h"$/a #include <cstdint>' "$target"
-                    fi
-                  '';
-                });
-              };
-            };
-
           };
         })
         inputs.nix-cachyos-kernel.overlays.pinned
@@ -129,7 +128,8 @@
             inputs.nix-index-database.nixosModules.nix-index
 
             nixpkgs-xr.nixosModules.nixpkgs-xr
-            inputs.flatpaks.nixosModules.default
+
+            vocalinux.nixosModules.vocalinux
 
             { programs.nix-index-database.comma.enable = true; }
           ];

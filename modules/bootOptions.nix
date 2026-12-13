@@ -31,7 +31,6 @@ in
       # consoleLogLevel = 0 hides kernel messages (incl. the harmless Zen5
       # "RDSEED32 is broken" erratum workaround) during the initrd phase.
       boot.consoleLogLevel = 0;
-      boot.initrd.verbose = false;
       boot.kernelParams = [
         "quiet"
         "splash"
@@ -53,7 +52,25 @@ in
       boot.loader.efi.canTouchEfiVariables = true;
       boot.loader.efi.efiSysMountPoint = "/boot";
 
-      boot.kernelPackages = pkgs.linuxPackages_latest;
+      # linux_latest built locally through ccache (added 2026-12-02); cache in /var/cache/ccache
+      programs.ccache.enable = true;
+      nix.settings.extra-sandbox-paths = [ "/var/cache/ccache" ];
+      boot.kernelPackages = pkgs.linuxPackagesFor (pkgs.linux_latest.override {
+        # programs.ccache only configures packageNames; set the cache explicitly
+        # so the wrapper doesn't fall back to $HOME (unwritable in the sandbox).
+        stdenv = pkgs.ccacheStdenv.override {
+          extraConfig = ''
+            export CCACHE_COMPRESS=1
+            export CCACHE_DIR=/var/cache/ccache
+            export CCACHE_UMASK=007
+            export CCACHE_SLOPPINESS=random_seed,time_macros,include_file_mtime,include_file_ctime
+            if [ ! -d "$CCACHE_DIR" ] || [ ! -w "$CCACHE_DIR" ]; then
+              echo "ccache: $CCACHE_DIR missing or not writable (not in the sandbox?)" >&2
+              exit 1
+            fi
+          '';
+        };
+      });
 
     }
 

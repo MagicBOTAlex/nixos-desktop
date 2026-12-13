@@ -178,6 +178,9 @@ in
     packages = with pkgs; [
       # Custom derivation (HarmonyOS Sans SC Regular & Bold)
       harmonyos-sans-sc
+      noto-fonts
+      dejavu_fonts
+      liberation_ttf
 
       # Official nixpkgs: NanumGothic (Regular, Bold, ExtraBold)
       nanum

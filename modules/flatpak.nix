@@ -1,4 +1,4 @@
-{ pkgs, flatpaks, ... }:
+{ pkgs, ... }:
 let
   printerIcon = pkgs.fetchurl {
     name = "3DPrinterOC.png";

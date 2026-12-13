@@ -2,8 +2,6 @@
 
 { pkgs, lib, ... }:
 let
-  toggles = import ./../toggles.nix;
-  term = if (toggles.wezterm.enable or false) then "wezterm" else "konsole";
   ruskWallpaper = pkgs.fetchurl {
     url = "https://deprived.dev/assets/zhen/nixos/RuskBackground-nix.png";
     hash = "sha256-bvwUuWclgAo3aBmG2H65YRUIFgh2xjiHMsICcZQOQf8=";
@@ -76,18 +74,6 @@ in
     };
 
     hotkeys.commands = {
-      "launch-konsole" = {
-        name = "Launch Konsole";
-        key = "Meta+Return";
-        command = term;
-      };
-
-      "launch-konsole2" = {
-        name = "Launch Konsole";
-        key = "Meta+F1";
-        command = term;
-      };
-
       "launch-missioncenter" = {
         name = "Launches the windows task manager alternative";
         key = "Ctrl+Shift+Esc";
@@ -168,8 +154,6 @@ in
       # Fuck the hot corner thingy that makes overview
       "kwinrc"."Effect-overview"."BorderActivate" = 9;
       "kdeglobals"."General"."fixed" = "CozetteVector-nerd,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,nerd";
-      "kdeglobals"."General"."TerminalApplication" = "wezterm start --cwd .";
-      "kdeglobals"."General"."TerminalService" = "org.wezfurlong.wezterm.desktop";
       "klaunchrc"."BusyCursorSettings"."Bouncing" = false;
       "klaunchrc"."FeedbackStyle"."BusyCursor" = false;
       "klaunchrc"."FeedbackStyle"."TaskbarButton" = false;

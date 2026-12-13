@@ -6,19 +6,62 @@
   ...
 }:
 let
+  oscavmgrSrc = pkgs.fetchFromGitHub {
+    owner = "MagicBOTAlex";
+    repo = "oscavmgr";
+    rev = "ca33eb0";
+    hash = "sha256-R5ECgP4hZUnOSdKWsXiHChmDJ74CjDVhRxI7+ZUctHA=";
+  };
+
   modded-oscavmgr = pkgs.oscavmgr.overrideAttrs (old: {
-    src = pkgs.fetchFromGitHub {
-      owner = "MagicBOTAlex";
-      repo = "oscavmgr";
-      rev = "ca33eb0";
-      hash = "sha256-R5ECgP4hZUnOSdKWsXiHChmDJ74CjDVhRxI7+ZUctHA=";
+    src = oscavmgrSrc;
+    cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
+      src = oscavmgrSrc;
+      hash = "sha256-R8UzXy44fli54zHEIZ+MdpHEggvoD06YXm5gpfMNfK0=";
     };
+    cargoHash = "sha256-R8UzXy44fli54zHEIZ+MdpHEggvoD06YXm5gpfMNfK0=";
+
+    # The newer cargo vendor layout nests git sources under source-git-*.
+    postPatch = ''
+      alvr_session=$(find "$cargoDepsCopy" -type f -path '*/alvr_session-*/build.rs' | head -n1)
+      substituteInPlace "$alvr_session" \
+        --replace-fail \
+          'alvr_filesystem::workspace_dir().join("openvr/headers/openvr_driver.h")' \
+          '"${pkgs.openvr}/include/openvr/openvr_driver.h"'
+    '';
   });
 
   steamUser = "botmain"; # Target linux user
   vrPath = "/home/${steamUser}/.local/share/Steam/steamapps/common/SteamVR/bin/linux64/vrcompositor-launcher";
 
-  selectedWivrn = (pkgs.wivrn.override { cudaSupport = true; });
+  # WiVRn from the fork: camera passthrough on top of upstream master, plus the
+  # NixOS patch (NVENC enabled, driver rpath) that makes the packaged server
+  # work on this NVIDIA host. No streaming-path or performance changes.
+  # Pinned to the v0.3.0-cameras tag; bump rev/hash to update.
+  wivrnForkSrc = pkgs.fetchFromGitHub {
+    owner = "MagicBOTAlex";
+    repo = "WiVRn";
+    rev = "56bc6e45e9cdb4e8fc2ff7c51c3a132e6b3ed077";
+    hash = "sha256-LtiwAIr54cIBd2nLtSnYFjqyTMeZk6pEzehau+0bPTs=";
+  };
+
+  selectedWivrn = (pkgs.wivrn.override { cudaSupport = true; }).overrideAttrs (oldAttrs: {
+    version = "0.3.2-cameras";
+    src = wivrnForkSrc;
+
+    # NVENC dlopen()s libcuda/libnvidia-encode at runtime and NixOS does not put
+    # the driver libraries on the default search path. The addDriverRunpath hook
+    # does not reach these binaries, so patch the real binaries (the plain
+    # wivrn-server is a launcher) and the monado libraries. Without this the
+    # server starts and then reports "nvenc not supported" for every codec.
+    postFixup = (oldAttrs.postFixup or "") + ''
+      for f in $out/bin/.wivrn-server-wrapped $out/bin/.wivrn-dashboard-wrapped $out/lib/wivrn/*.so*; do
+        if [ -f "$f" ]; then
+          patchelf --add-rpath /run/opengl-driver/lib "$f" || true
+        fi
+      done
+    '';
+  });
 
   randomLibs = with pkgs; [
     alsa-lib
@@ -120,7 +163,7 @@ in
       bs-manager
       openvr
       slimevr
-      wivrn
+      selectedWivrn
       android-tools
     ]
     ++ randomLibs;

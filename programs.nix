@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
   environment.systemPackages = with pkgs; [
     neovim
@@ -38,6 +38,7 @@
     # (pkgs.callPackage ./modules/customPackages/rustdesk/rustdesk.nix { })
     (pkgs.callPackage ./modules/customPackages/shreddit/shreddit.nix { })
     (pkgs.callPackage ./modules/customPackages/rexit { })
+    (pkgs.callPackage ./modules/customPackages/learnharness { })
     borgbackup
     pinta
     kdePackages.kdenlive
@@ -74,6 +75,10 @@
     (pkgs.wine.override { wineBuild = "wine64"; })
     conky
     gitoxide
+    codex
+    herdr-desktop
+
+    inputs.semantra.packages.${pkgs.stdenv.hostPlatform.system}.semantra # local semantic search
 
     libreoffice-stable
     hunspell
@@ -95,10 +100,6 @@
     kdePackages.taglib # new
     resvg # new
     kdePackages.dolphin
-    kdePackages.kio-extras
-    kdePackages.kimageformats
-    kdePackages.ffmpegthumbs
-    kdePackages.kdegraphics-thumbnailers
     qt6.qtimageformats
     busybox
     libqalculate
@@ -114,7 +115,6 @@
     brave
     rpi-imager
     grub2
-    busybox
     nvitop
   ];
 

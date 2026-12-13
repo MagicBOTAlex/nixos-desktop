@@ -24,11 +24,13 @@ flake-overlays:
     ./modules/drivers/nvidia.nix
     ./modules/drivers/bluetooth.nix
     ./modules/drivers/amdcpu.nix
+    ./modules/drivers/silence.nix
     # ./modules/drivers/razor.nix
 
     # ./modules/crypto/xmr/mining.nix
 
     ./networking/openvpn-work.nix
+    ./networking/anyconnect.nix
     ./networking/networkSetup.nix
 
     ./overlays.nix
@@ -52,10 +54,12 @@ flake-overlays:
     ./modules/customPackages/oscd.nix
     ./modules/flatpak.nix
     ./modules/pigz.nix
+    ./modules/clip-push.nix
     ./modules/nrf.nix
     ./modules/brotherPrinter.nix
     # ./modules/blender.nix
     ./modules/ydotool.nix
+    ./modules/vocalinux.nix
     ./modules/rust.nix
     ./modules/chinese-keyboard.nix
     # ./modules/ledfx.nix
@@ -70,6 +74,9 @@ flake-overlays:
 
     ./modules/fishShell.nix
     ./modules/wg-countr.nix
+    ./modules/vm-nfs.nix
+    ./modules/claude.nix
+    # ./modules/strata.nix
 
     ./modules/mediaNfs.nix
     ./modules/clashVerge.nix
@@ -90,7 +97,30 @@ flake-overlays:
 
   ];
 
+  # # Local AI: Strata serves Qwen4-35B-A3B with a 1M context on port 8080
+  # # (OpenAI- and Anthropic-compatible). access = "lan" binds 0.0.0.0 and turns
+  # # on an API key; read it with:
+  # #   strata launch --show-key --preset "Strata Compact 1M"
+  # # Model files live in ~/.local/share/strata (downloaded on first start).
+  # services.strata = {
+  #   enable = true;
+  #   pack = "compact";
+  #   context = 1048576;
+  #   access = "lan";
+  #   presetName = "Strata Compact 1M";
+  # };
+
+  # Build aarch64 NixOS systems (Acer Aspire 14 / BOTSnap, ~/Desktop/projects/2026/purwa-nix)
+  # here: qemu-user emulation + let botmain run builds with extra-platforms. Added 2026-12-02.
+  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
+  boot.binfmt.preferStaticEmulators = true; # static qemu, works inside the build sandbox
+  boot.binfmt.registrations.aarch64-linux.preserveArgvZero = true; # "P" flag (gtk3-immodule.cache needs it)
+
   nix.settings = {
+    trusted-users = [
+      "root"
+      "botmain"
+    ];
     # download-attempts = 1;
     # connect-timeout = 1;
     substituters = [
@@ -245,4 +275,13 @@ flake-overlays:
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "26.11"; # Read the comment above before changing.
 
+  # --- WiVRn camera passthrough: permissions for the v4l2loopback nodes ---
+  # The module itself is configured in modules/obs.nix (video_nr 10-12,
+  # card_label, exclusive_caps). v4l2loopback creates its nodes root:root 0600,
+  # so grant the video group and put the user in it; otherwise the server
+  # (running as the user) cannot open them and camera streaming stays disabled.
+  services.udev.extraRules = ''
+    KERNEL=="video*", GROUP="video", MODE="0660"
+  '';
+  users.users.botmain.extraGroups = [ "video" ];
 }

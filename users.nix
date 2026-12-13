@@ -12,7 +12,6 @@
       "docker"
       "udev"
       "dialout"
-      "wheel"
       "sensors"
       "plugdev"
       "android-udev"
@@ -32,6 +31,7 @@
       "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC1EIniHJtC4VmD5hRKy5+LjG0tCLmPTy+s9Z7GnrW5a1sGeo5J30I6sZSNaakF3LDlbJBsjD/pz6XhIOT2qSXEAH7diwjKA79lCHaZeAsrj4nLsYkC3Z/svODRLStp6e+rPFE+WIfy9CvDtGZnCzcNaic7OiUD7CdxBF/AP2gMkHFRiS4VWWE8/ZBt0o8AnUyvlO1rTzrlM29ag4ycf9EhBkgk1HsSpQZiXqMNmFtygoylrY504TZXRm8q1Wx2WUkNm6ETHvtx7LmMnEkATwCqScLSAp65o/55PWjY3sQ0ncCAfH7dYMgNwk+ZCLMkB2jWA7JEWPkgcz8siZZHxhrp u0_a430@localhost"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAKGLgFg3vgf+OypPIgW9pJb+m+lbu84N1xUaFEvgpET u0_a219@localhost"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIcy0kVrVojsG5QGAlJoMWVKNAydSz1Uogdc6BcAH8fg vm@ubuntu"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDVsKFBmDo8Z/WFKHPiusZvVXa2g/3VAChZ4JZv1tMDI botmain@botsnap"
     ];
   };
 
