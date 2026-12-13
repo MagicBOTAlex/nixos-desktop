@@ -1,4 +1,6 @@
+{ ... }:
 {
+  flake.modules.nixos.silence = {
   config,
   pkgs,
   lib,
@@ -109,4 +111,6 @@
   # already quiet; not worth a fan-managing daemon. Revisit only with
   # the upstream kernel module built for the cachyos kernel, or use
   # BIOS Smart Fan curves for case fans.
+}
+;
 }

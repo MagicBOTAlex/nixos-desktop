@@ -1,4 +1,6 @@
-{ config, pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.receiver-udp = { config, pkgs, ... }:
 
 {
   services.pipewire = {
@@ -43,4 +45,6 @@
       ];
     };
   };
+}
+;
 }

@@ -1,4 +1,6 @@
-{ pkgs, inputs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.programs = { pkgs, inputs, ... }:
 {
   environment.systemPackages = with pkgs; [
     neovim
@@ -35,10 +37,10 @@
     python313Packages.fonttools
     kiwix
     # rustdesk
-    # (pkgs.callPackage ./modules/customPackages/rustdesk/rustdesk.nix { })
-    (pkgs.callPackage ./modules/customPackages/shreddit/shreddit.nix { })
-    (pkgs.callPackage ./modules/customPackages/rexit { })
-    (pkgs.callPackage ./modules/customPackages/learnharness { })
+    # (pkgs.callPackage ./packages/rustdesk/rustdesk.nix { })
+    (pkgs.callPackage ./packages/shreddit/shreddit.nix { })
+    (pkgs.callPackage ./packages/rexit { })
+    (pkgs.callPackage ./packages/learnharness { })
     borgbackup
     pinta
     kdePackages.kdenlive
@@ -121,12 +123,7 @@
   programs.noisetorch.enable = true;
   programs.starship.enable = true;
   nixpkgs.config.permittedInsecurePackages = [
-    "libxml2-2.13.8" # For unityhub
-    "libsoup-2.74.3" # Unityhub
-    "segger-jlink-qt4-874"
-    "qtwebengine-5.15.19"
-    "segger-jlink-qt4-952"
-    "segger-jlink-qt4-970"
+    "segger-jlink-qt4-970" # bundled Qt4 in segger-jlink, required by nrf.nix
   ];
 
   programs.nix-ld.enable = true;
@@ -136,4 +133,6 @@
     libglvnd
     vulkan-loader
   ];
+}
+;
 }

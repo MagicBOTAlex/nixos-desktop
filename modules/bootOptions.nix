@@ -1,4 +1,6 @@
+{ ... }:
 {
+  flake.modules.nixos.bootOptions = {
   config,
   lib,
   pkgs,
@@ -52,9 +54,25 @@ in
       boot.loader.efi.canTouchEfiVariables = true;
       boot.loader.efi.efiSysMountPoint = "/boot";
 
-      # linux_latest built locally through ccache (added 2026-12-02); cache in /var/cache/ccache
+      # linux_latest from cache.nixos.org (substitutable). A locally compiled
+      # kernel is available via toggles.kernel.ccache for kernel hacking.
+      boot.kernelPackages = pkgs.linuxPackages_latest;
+
+      # opt-in: build linux_latest locally through ccache (cache in /var/cache/ccache).
+      # Note this makes the kernel non-substitutable, so every version bump means
+      # a full local build; keep the toggle off unless iterating on kernel code.
       programs.ccache.enable = true;
-      nix.settings.extra-sandbox-paths = [ "/var/cache/ccache" ];
+      nix.settings.extra-sandbox-paths = lib.mkIf (toggles.kernel.ccache or false) [ "/var/cache/ccache" ];
+
+    }
+
+    # CachyOS kernel
+    (lib.mkIf (toggles.kernel.useCachyOS) {
+      boot.kernelPackages = pkgs.linuxPackages_cachyos-lto;
+    })
+
+    # Locally compiled linux_latest through ccache (non-substitutable!)
+    (lib.mkIf (toggles.kernel.ccache or false) {
       boot.kernelPackages = pkgs.linuxPackagesFor (pkgs.linux_latest.override {
         # programs.ccache only configures packageNames; set the cache explicitly
         # so the wrapper doesn't fall back to $HOME (unwritable in the sandbox).
@@ -71,12 +89,6 @@ in
           '';
         };
       });
-
-    }
-
-    # CachyOS kernel
-    (lib.mkIf (toggles.kernel.useCachyOS) {
-      boot.kernelPackages = pkgs.linuxPackages_cachyos-lto;
     })
 
     (lib.mkIf (toggles.boot.mineboot.enable or false) {
@@ -109,4 +121,6 @@ in
       services.displayManager.sddm.settings.Theme.Current = "minesddm";
     })
   ];
+}
+;
 }

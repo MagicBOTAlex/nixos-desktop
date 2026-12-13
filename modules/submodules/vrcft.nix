@@ -1,4 +1,6 @@
-{ lib, stdenv, fetchurl, unzip, autoPatchelfHook, makeWrapper, makeDesktopItem
+{ ... }:
+{
+  flake.modules.nixos.vrcft = { lib, stdenv, fetchurl, unzip, autoPatchelfHook, makeWrapper, makeDesktopItem
 , copyDesktopItems, dotnetCorePackages, icu, openssl, zlib, krb5, libX11, libICE
 , libSM, fontconfig, libGL, vulkan-loader, alsa-lib }:
 
@@ -91,4 +93,6 @@ in stdenv.mkDerivation rec {
     maintainers = [ ]; # Add your name if you want
     mainProgram = "vrcft";
   };
+}
+;
 }

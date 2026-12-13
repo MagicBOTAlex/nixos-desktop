@@ -1,4 +1,6 @@
-{ pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.flatpak = { pkgs, ... }:
 let
   printerIcon = pkgs.fetchurl {
     name = "3DPrinterOC.png";
@@ -42,3 +44,5 @@ in
 #   --env=GALLIUM_DRIVER=zink \
 #   io.github.softfever.OrcaSlicer
 #
+;
+}

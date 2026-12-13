@@ -1,4 +1,6 @@
-{ pkgs, lib, ... }:
+{ ... }:
+{
+  flake.modules.nixos.claude = { pkgs, lib, ... }:
 
 {
   nixpkgs.config.allowUnfreePredicate =
@@ -23,4 +25,6 @@
     CLAUDE_CODE_DISABLE_MOUNTED_DRIVE_RM_PROMPT = "1";
     CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT = "1";
   };
+}
+;
 }

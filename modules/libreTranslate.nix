@@ -1,4 +1,6 @@
-{ pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.libreTranslate = { pkgs, ... }:
 {
 
   networking.firewall.allowedUDPPorts = [ 1422 ];
@@ -33,4 +35,6 @@
     ARGOS_DEVICE_TYPE = "cuda";
     CUDA_VISIBLE_DEVICES = "1";
   };
+}
+;
 }

@@ -1,4 +1,6 @@
-{ config, pkgs, inputs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.meshroom = { config, pkgs, inputs, ... }:
 
 let
   stablePkgs = import inputs.nixpkgs-stable {
@@ -37,4 +39,6 @@ in
     # 2. The Tool to run the Meshroom GUI
     pkgs.appimage-run
   ];
+}
+;
 }

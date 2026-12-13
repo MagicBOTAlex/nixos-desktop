@@ -1,4 +1,6 @@
-{ pkgs, config, ... }:
+{ ... }:
+{
+  flake.modules.homeManager.firefox = { pkgs, config, ... }:
 let
   compassIcon = pkgs.fetchurl {
     name = "firefox-compass-icon.png";
@@ -31,4 +33,6 @@ in
       "widget.use-xdg-desktop-portal.file-picker" = 1;
     };
   };
+}
+;
 }

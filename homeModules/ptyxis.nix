@@ -1,4 +1,6 @@
+{ ... }:
 {
+  flake.modules.homeManager.ptyxis = {
   pkgs,
   lib,
   inputs,
@@ -109,4 +111,6 @@ in
       "kdeglobals"."General"."TerminalService" = "org.gnome.Ptyxis.desktop";
     };
   };
+}
+;
 }

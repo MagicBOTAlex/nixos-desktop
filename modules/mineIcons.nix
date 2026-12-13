@@ -1,4 +1,6 @@
-{ pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.mineIcons = { pkgs, ... }:
 let
   compassIcon = pkgs.fetchurl {
     name = "firefox-compass-icon.png";
@@ -146,4 +148,6 @@ in
   ];
 
   # environment.systemPackages = with pkgs; [ orcaSlicerDesktop ];
+}
+;
 }

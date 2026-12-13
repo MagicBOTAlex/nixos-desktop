@@ -1,4 +1,6 @@
-{ pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.notify = { pkgs, ... }:
 
 {
   systemd.user.services.dbus-docker-proxy = {
@@ -16,4 +18,6 @@
       RestartSec = 2;
     };
   };
+}
+;
 }

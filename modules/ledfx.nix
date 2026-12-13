@@ -1,4 +1,6 @@
-{ pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.ledfx = { pkgs, ... }:
 {
   systemd.user.services.ledfx = {
     description = "LedFX reactive lights controller";
@@ -19,4 +21,6 @@
       RestartSec = 1;
     };
   };
+}
+;
 }

@@ -1,4 +1,6 @@
-{ pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.kicad = { pkgs, ... }:
 let
   selectedKicad = pkgs.kicad;
   libVersions = "10.0.2";
@@ -44,4 +46,6 @@ in
     KICAD10_FOOTPRINT_DIR = "${footprints}";
     KICAD10_3DMODEL_DIR = "${packages3d}";
   };
+}
+;
 }

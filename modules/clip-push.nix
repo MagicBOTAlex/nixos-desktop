@@ -1,4 +1,6 @@
-# Mirror clipboard images from this desktop to the OpenCode sandbox, so
+{ ... }:
+{
+  flake.modules.nixos.clip-push = # Mirror clipboard images from this desktop to the OpenCode sandbox, so
 # Ctrl+V there attaches the screenshot instead of answering
 # "Clipboard read is not supported on this system".
 #
@@ -85,4 +87,6 @@ in
       RestartSec = 3;
     };
   };
+}
+;
 }

@@ -1,4 +1,6 @@
-{ pkgs, ... }: {
+{ ... }:
+{
+  flake.modules.nixos.clashVerge = { pkgs, ... }: {
   programs.clash-verge = {
     enable = true;
     group = "clash";
@@ -31,4 +33,6 @@
       };
     })
   ];
+}
+;
 }

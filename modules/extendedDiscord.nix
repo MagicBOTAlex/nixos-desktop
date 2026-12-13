@@ -1,4 +1,6 @@
-{ pkgs, lib, ... }:
+{ ... }:
+{
+  flake.modules.nixos.extendedDiscord = { pkgs, lib, ... }:
 let
   toggles = import ./../toggles.nix;
 
@@ -57,4 +59,6 @@ let
 in
 {
   environment.systemPackages = [ ] ++ discord;
+}
+;
 }

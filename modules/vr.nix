@@ -1,4 +1,6 @@
+{ ... }:
 {
+  flake.modules.nixos.vr = {
   config,
   lib,
   pkgs,
@@ -229,4 +231,6 @@ in
   #     PathChanged = vrPath;
   #   };
   # };
+}
+;
 }

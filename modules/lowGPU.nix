@@ -1,4 +1,6 @@
-{ config, pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.lowGPU = { config, pkgs, ... }:
 
 {
   systemd.services.blank-tty1 = {
@@ -42,3 +44,5 @@
   };
 }
 
+;
+}

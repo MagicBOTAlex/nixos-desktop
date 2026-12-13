@@ -1,4 +1,6 @@
-{ pkgs, lib, ... }: {
+{ ... }:
+{
+  flake.modules.nixos.ollama = { pkgs, lib, ... }: {
   nixpkgs.overlays = [
     (final: prev: {
       ollama-cuda = prev.ollama-cuda.overrideAttrs (oldAttrs: rec {
@@ -31,4 +33,6 @@
       CUDA_VISIBLE_DEVICES = "0";
     };
   };
+}
+;
 }

@@ -1,4 +1,6 @@
-{ pkgs, lib, ... }:
+{ ... }:
+{
+  flake.modules.homeManager.vscode = { pkgs, lib, ... }:
 let
   toggles = import ./../toggles.nix;
 in
@@ -11,4 +13,6 @@ in
 
     home.packages = with pkgs; [ texliveFull ];
   };
+}
+;
 }

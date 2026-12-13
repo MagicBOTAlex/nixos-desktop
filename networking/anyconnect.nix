@@ -1,4 +1,6 @@
-# Cisco AnyConnect-compatible VPN via OpenConnect.
+{ ... }:
+{
+  flake.modules.nixos.anyconnect = # Cisco AnyConnect-compatible VPN via OpenConnect.
 #
 # The official Cisco Secure Client is proprietary and not packaged for NixOS.
 # OpenConnect speaks the AnyConnect protocol and integrates with NetworkManager,
@@ -12,4 +14,6 @@
     openconnect # CLI client: openconnect vpn.example.com
     vpn-slice # optional split-tunneling helper for the CLI client
   ];
+}
+;
 }

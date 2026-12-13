@@ -1,4 +1,6 @@
+{ ... }:
 {
+  flake.modules.nixos.amdcpu = {
   config,
   pkgs,
   lib,
@@ -58,4 +60,6 @@
 
   # thermald is an Intel-only daemon — disable or remove it for AMD
   services.thermald.enable = false;
+}
+;
 }

@@ -1,4 +1,6 @@
-{ pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.openvpn-work = { pkgs, ... }:
 let
   # # Create a derivation that copies all VPN files to the Nix store
   # vpnConfig = pkgs.stdenv.mkDerivation {
@@ -38,14 +40,6 @@ let
 
 in
 {
-  nixpkgs.overlays = [
-    (final: prev: {
-      openvpn = prev.openvpn.override {
-        openssl = prev.openssl_legacy;
-      };
-    })
-  ];
-
   services.openvpn.servers = {
     work = {
       updateResolvConf = true;
@@ -74,4 +68,6 @@ in
   #     Restart = "on-failure";
   #   };
   # };
+}
+;
 }

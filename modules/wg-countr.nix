@@ -1,4 +1,6 @@
-{ config, pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.wg-countr = { config, pkgs, ... }:
 
 {
   # Set global DNS servers (from your config)
@@ -26,4 +28,6 @@
       ];
     };
   };
+}
+;
 }

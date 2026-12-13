@@ -1,4 +1,6 @@
-{ config, lib, pkgs, ... }:
+{ ... }:
+{
+  flake.modules.homeManager.vr = { config, lib, pkgs, ... }:
 let toggles = import ./../toggles.nix;
 in
 {
@@ -10,4 +12,6 @@ in
         env: []
     '';
   };
+}
+;
 }

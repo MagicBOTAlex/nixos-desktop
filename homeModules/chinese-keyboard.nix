@@ -1,4 +1,6 @@
-{ pkgs, lib, ... }:
+{ ... }:
+{
+  flake.modules.homeManager.chinese-keyboard = { pkgs, lib, ... }:
 let toggles = import ./../toggles.nix;
 in
 {
@@ -14,4 +16,6 @@ in
       };
     };
   };
+}
+;
 }

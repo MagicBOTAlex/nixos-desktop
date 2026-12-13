@@ -1,4 +1,6 @@
-{ pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.mediaNfs = { pkgs, ... }:
 
 let
   nfsServerIp = "192.168.50.59";
@@ -37,4 +39,6 @@ in
   services.rpcbind.enable = true;
 
   fileSystems = nfsMounts;
+}
+;
 }

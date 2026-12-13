@@ -1,9 +1,8 @@
-# Edit this configuration file to define what should be installed on
+{ ... }:
+{
+  flake.modules.nixos.configuration = # Edit this configuration file to define what should be installed on
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
-
-# All overlays given by flakes
-flake-overlays:
 
 {
   config,
@@ -11,91 +10,10 @@ flake-overlays:
   pkgs,
   lib,
   inputs,
-  nixpkgs-stable,
+  self,
   ...
 }:
-
 {
-  imports = [
-    # Include the results of the hardware scan.
-    ./hardware-configuration.nix
-    ./aliases.nix
-    ./docker.nix
-    ./modules/drivers/nvidia.nix
-    ./modules/drivers/bluetooth.nix
-    ./modules/drivers/amdcpu.nix
-    ./modules/drivers/silence.nix
-    # ./modules/drivers/razor.nix
-
-    # ./modules/crypto/xmr/mining.nix
-
-    ./networking/openvpn-work.nix
-    ./networking/anyconnect.nix
-    ./networking/networkSetup.nix
-
-    ./overlays.nix
-
-    # ./vms/kube-desk
-    # ./vms/opencode-vm
-    # ./modules/kubernetes.nix
-
-    # ./modules/audio/receiver-udp.nix
-    # ./modules/audio/receiver.nix
-    ./modules/audio/notch-therapy.nix
-
-    ./modules/impersonateGitUsers.nix
-
-    ./programs.nix
-    ./modules/python.nix
-    ./modules/nodejs.nix
-    ./modules/steam.nix
-    ./modules/spotify.nix
-    ./modules/printing3d.nix
-    ./modules/customPackages/oscd.nix
-    ./modules/flatpak.nix
-    ./modules/pigz.nix
-    ./modules/clip-push.nix
-    ./modules/nrf.nix
-    ./modules/brotherPrinter.nix
-    # ./modules/blender.nix
-    ./modules/ydotool.nix
-    ./modules/vocalinux.nix
-    ./modules/rust.nix
-    ./modules/chinese-keyboard.nix
-    # ./modules/ledfx.nix
-    ./modules/notify.nix
-    ./modules/mineIcons.nix
-    ./modules/fonts.nix
-    ./modules/kicad.nix
-    ./modules/obs.nix
-    # ./modules/libreTranslate.nix
-
-    # ./modules/devcam.nix
-
-    ./modules/fishShell.nix
-    ./modules/wg-countr.nix
-    ./modules/vm-nfs.nix
-    ./modules/claude.nix
-    # ./modules/strata.nix
-
-    ./modules/mediaNfs.nix
-    ./modules/clashVerge.nix
-    ./patches/FileZilla
-
-    ./users.nix
-    # ./modules/ollama.nix
-    # ./modules/meshroom.nix
-
-    ./modules/de.nix
-
-    # ./modules/displayOff.nix
-
-    # Do not disable under here =========================== Disable in toggles.nix
-    ./modules/vr.nix
-    ./modules/extendedDiscord.nix
-    ./modules/bootOptions.nix
-
-  ];
 
   # # Local AI: Strata serves Qwen4-35B-A3B with a 1M context on port 8080
   # # (OpenAI- and Anthropic-compatible). access = "lan" binds 0.0.0.0 and turns
@@ -142,10 +60,18 @@ flake-overlays:
     # Re-provide it as the real value so the deprecation warning is not emitted.
     (final: prev: { system = final.stdenv.hostPlatform.system; })
     (final: prev: {
-      calligra = nixpkgs-stable.legacyPackages.${prev.stdenv.hostPlatform.system}.calligra;
+      calligra = inputs.nixpkgs-stable.legacyPackages.${prev.stdenv.hostPlatform.system}.calligra;
     })
   ]
-  ++ flake-overlays;
+  ++ [
+    # sddm-theme-minesddm still references libsForQt5.layer-shell-qt.
+    (final: prev: {
+      libsForQt5 = prev.libsForQt5 // {
+        layer-shell-qt = prev.kdePackages.layer-shell-qt;
+      };
+    })
+    inputs.nix-cachyos-kernel.overlays.pinned
+  ];
   environment.systemPackages = with pkgs; [ ];
   nixpkgs.config.allowBroken = true;
 
@@ -215,19 +141,19 @@ flake-overlays:
 
   home-manager = {
     useGlobalPkgs = true;
-    extraSpecialArgs = { inherit inputs; };
+    extraSpecialArgs = {
+      inherit inputs;
+      inherit self;
+    };
     users = {
-      "botmain" = import ./home.nix;
+      "botmain" = self.modules.homeManager.botmain;
+      # Root uses the same nvim module
+      root = {
+        home.stateVersion = "24.05";
+        imports = [ self.modules.homeManager.nvim ];
+      };
     };
   };
-
-  # Root uses the exact same module
-  home-manager.users.root =
-    { pkgs, ... }:
-    {
-      home.stateVersion = "24.05";
-      imports = [ ./modules/nvim.nix ];
-    };
 
   # Configure console keymap
   console.keyMap = "dk-latin1";
@@ -284,4 +210,6 @@ flake-overlays:
     KERNEL=="video*", GROUP="video", MODE="0660"
   '';
   users.users.botmain.extraGroups = [ "video" ];
+}
+;
 }

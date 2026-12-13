@@ -1,4 +1,6 @@
-{ config, pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.FileZilla = { config, pkgs, ... }:
 
 {
   nixpkgs.overlays = [
@@ -13,4 +15,6 @@
 
   # Ensure filezilla is in your system packages
   environment.systemPackages = [ pkgs.filezilla ];
+}
+;
 }

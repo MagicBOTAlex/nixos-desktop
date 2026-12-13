@@ -1,4 +1,6 @@
-{ config, pkgs, lib, ... }:
+{ ... }:
+{
+  flake.modules.nixos.oscd = { config, pkgs, lib, ... }:
 let
   oscd = pkgs.rustPlatform.buildRustPackage rec {
     pname = "oscd";
@@ -20,3 +22,5 @@ let
     };
   };
 in { environment.systemPackages = with pkgs; [ oscd ]; }
+;
+}

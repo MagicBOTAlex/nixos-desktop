@@ -1,4 +1,6 @@
-{ pkgs, lib, ... }:
+{ ... }:
+{
+  flake.modules.nixos.chinese-keyboard = { pkgs, lib, ... }:
 let
   toggles = import ./../toggles.nix;
 in
@@ -39,3 +41,5 @@ in
     };
 }
 
+;
+}

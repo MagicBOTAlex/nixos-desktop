@@ -1,4 +1,6 @@
-{ config, pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.receiver = { config, pkgs, ... }:
 
 {
   # 1. Open the Port
@@ -26,4 +28,6 @@
       ];
     };
   };
+}
+;
 }

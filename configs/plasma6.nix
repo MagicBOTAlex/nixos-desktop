@@ -1,6 +1,8 @@
-# https://nix-community.github.io/plasma-manager/options.xhtml
-
-{ pkgs, lib, ... }:
+{ ... }:
+{
+  flake.modules.homeManager.plasma6 =
+    # https://nix-community.github.io/plasma-manager/options.xhtml
+    { pkgs, lib, self, ... }:
 let
   ruskWallpaper = pkgs.fetchurl {
     url = "https://deprived.dev/assets/zhen/nixos/RuskBackground-nix.png";
@@ -23,7 +25,7 @@ let
   '';
 in
 {
-  imports = [ ./../homeModules/chinese-keyboard.nix ];
+  imports = [ self.modules.homeManager.chinese-keyboard ];
 
   # # Plasma clipboard bad
   # services.copyq = {
@@ -225,4 +227,6 @@ in
       };
     };
   };
+}
+;
 }

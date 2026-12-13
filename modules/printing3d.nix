@@ -1,4 +1,6 @@
+{ ... }:
 {
+  flake.modules.nixos.printing3d = {
   lib,
   pkgs,
   fetchurl,
@@ -240,4 +242,6 @@ in
   # nixpkgs.config.permittedInsecurePackages = [ "libsoup-2.74.3" ];
   # environment.etc."xdg/mimeapps.list".source = orcaSlicerMimeappsList;
   # environment.etc."xdg/mimeapps.list".mode = "0644";
+}
+;
 }

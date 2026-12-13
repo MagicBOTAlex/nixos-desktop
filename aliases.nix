@@ -1,4 +1,6 @@
-{ pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.aliases = { pkgs, ... }:
 {
   programs.fish = {
     enable = true;
@@ -143,4 +145,6 @@
       ];
     }
   ];
+}
+;
 }

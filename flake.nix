@@ -1,3 +1,12 @@
+# Dendritic pattern: this file is the only entry point.
+#
+# Every other Nix file in this repository is a flake-parts module (a module of
+# the top-level configuration) and is imported automatically — see
+# https://github.com/mightyiam/dendritic.
+#
+# A feature file registers itself, e.g. modules/vr.nix contains
+#   flake.modules.nixos.vr = { ... }: { ...system settings... };
+# and modules/host.nix assembles those into the actual system.
 {
   inputs = {
     # get pinned version of nixpkgs. update with `nix flake update nixpkgs` or `nix flake update` for all inputs
@@ -5,6 +14,10 @@
     nixpkgs-xr.url = "github:nix-community/nixpkgs-xr";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel";
+
+    # top-level configuration (the dendritic pattern)
+    flake-parts.url = "github:hercules-ci/flake-parts";
+    import-tree.url = "github:vic/import-tree";
 
     # home manager
     home-manager = {
@@ -55,85 +68,30 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
+
   outputs =
-    {
-      self,
-      nixpkgs-xr,
-      microvm,
-      spicetify-nix,
-      nixpkgs,
-      nixpkgs-stable,
-      chaotic,
-      nix-cachyos-kernel,
-      minemouth,
-      alice-vision-pr,
-      android-nixpkgs,
-      impermanence,
-      vocalinux,
-      ...
-    }@inputs:
-    let
-      flake-overlays = [
-        # sddm-theme-minesddm still references libsForQt5.layer-shell-qt.
-        (final: prev: {
-          libsForQt5 = prev.libsForQt5 // {
-            layer-shell-qt = prev.kdePackages.layer-shell-qt;
-          };
-        })
-        inputs.nix-cachyos-kernel.overlays.pinned
+    inputs:
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
+      imports = [
+        # declares flake.modules.<class> so features can register themselves
+        inputs.flake-parts.flakeModules.modules
+
+        # every feature file below is a flake-parts module
+        (inputs.import-tree ./modules)
+        (inputs.import-tree ./networking)
+        (inputs.import-tree ./configs)
+        (inputs.import-tree ./homeModules)
+
+        # top-level feature files living outside those directories
+        ./aliases.nix
+        ./docker.nix
+        ./overlays.nix
+        ./programs.nix
+        ./users.nix
+        ./hardware-configuration.nix
+        ./configuration.nix
+        ./home.nix
+        ./patches/FileZilla
       ];
-    in
-    {
-
-      # configuration name matches hostname, so this system is chosen by default
-      nixosConfigurations = {
-        nixos = nixpkgs.lib.nixosSystem {
-
-          # pass along all the inputs and stuff to the system function
-          specialArgs = {
-            inherit inputs;
-          };
-          modules = [
-            # import configuration
-            {
-              nixpkgs.hostPlatform = "x86_64-linux";
-            }
-            (import ./configuration.nix flake-overlays)
-            spicetify-nix.nixosModules.default
-
-            # (
-            #   { pkgs, ... }: {
-            #     # nixpkgs.overlays = [ nix-cachyos-kernel.overlays ];
-            #     # nixpkgs.config.allowUnfree = true;
-            #     # boot.kernelPackages = inputs.cachyos-kernel.legacyPackages.x86_64-linux.linuxPackages-cachyos-lts-lto;
-            #     boot.kernelPackages = nixpkgs.cachyosKernels.linuxPackages-cachyos-latest;
-            #   }
-            # )
-
-            impermanence.nixosModules.impermanence
-
-            # home manager part 2
-            inputs.home-manager.nixosModules.default
-
-            inputs.microvm.nixosModules.host
-
-            inputs.chaotic.nixosModules.default
-            {
-              home-manager.sharedModules = [ inputs.plasma-manager.homeModules.plasma-manager ];
-            }
-
-            inputs.minesddm.nixosModules.default
-            inputs.minegrub-world-sel-theme.nixosModules.default
-
-            inputs.nix-index-database.nixosModules.nix-index
-
-            nixpkgs-xr.nixosModules.nixpkgs-xr
-
-            vocalinux.nixosModules.vocalinux
-
-            { programs.nix-index-database.comma.enable = true; }
-          ];
-        };
-      };
     };
 }

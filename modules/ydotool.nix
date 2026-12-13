@@ -1,4 +1,6 @@
-{ pkgs, ... }: {
+{ ... }:
+{
+  flake.modules.nixos.ydotool = { pkgs, ... }: {
   programs.ydotool.enable = true;
   users.users = {
     botmain = {
@@ -17,4 +19,6 @@
     }
   ];
   environment.variables.YDOTOOL_SOCKET = "/run/ydotoold/socket";
+}
+;
 }

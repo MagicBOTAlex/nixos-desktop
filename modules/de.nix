@@ -1,9 +1,11 @@
-{ pkgs, ... }: {
+{ ... }:
+{
+  flake.modules.nixos.de = { pkgs, self, ... }: {
   # # Enable the XFCE Desktop Environment.
   # services.xserver.displayManager.lightdm.enable = true;
   # services.xserver.desktopManager.xfce.enable = true;
 
-  imports = [ ./submodules/plasma6.nix ];
+  imports = [ self.modules.nixos.plasma6 ];
 
   # Enable automatic login for the user.
   services.displayManager.autoLogin.enable = true;
@@ -103,4 +105,6 @@
   #     };
   #   };
   # };
+}
+;
 }

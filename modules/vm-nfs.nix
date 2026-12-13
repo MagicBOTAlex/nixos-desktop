@@ -1,4 +1,6 @@
+{ ... }:
 {
+  flake.modules.nixos.vm-nfs = {
   config,
   pkgs,
   lib,
@@ -97,4 +99,6 @@ in
       '';
     };
   };
+}
+;
 }

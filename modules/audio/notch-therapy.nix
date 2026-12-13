@@ -1,4 +1,6 @@
-{ pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.notch-therapy = { pkgs, ... }:
 let
   # Frequency where the reduction starts (Hz)
   freq = 200;
@@ -76,4 +78,6 @@ in
       ];
     };
   };
+}
+;
 }

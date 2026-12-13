@@ -1,4 +1,6 @@
-{ pkgs, inputs, lib, ... }:
+{ ... }:
+{
+  flake.modules.homeManager.ydotoolShortcuts = { pkgs, inputs, lib, ... }:
 {
   programs.plasma.hotkeys.commands = {
     "ydotool-up" = {
@@ -58,4 +60,6 @@
 
 
   };
+}
+;
 }

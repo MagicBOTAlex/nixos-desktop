@@ -1,4 +1,6 @@
-# https://github.com/the-argus/spicetify-nix/blob/master/pkgs/themes.nix
+{ ... }:
+{
+  flake.modules.nixos.spotify = # https://github.com/the-argus/spicetify-nix/blob/master/pkgs/themes.nix
 
 { lib
 , config
@@ -22,4 +24,6 @@ in
   };
 
 
+}
+;
 }

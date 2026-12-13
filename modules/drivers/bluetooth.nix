@@ -1,4 +1,6 @@
-{ pkgs, ... }: {
+{ ... }:
+{
+  flake.modules.nixos.bluetooth = { pkgs, ... }: {
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
@@ -10,4 +12,6 @@
       Policy = { AutoEnable = true; };
     };
   };
+}
+;
 }

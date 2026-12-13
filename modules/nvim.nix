@@ -1,4 +1,6 @@
+{ ... }:
 {
+  flake.modules.homeManager.nvim = {
   config,
   lib,
   pkgs,
@@ -127,4 +129,6 @@ in
   #   rev = "2927ce8e62e47b0b542ae18623cb6dbee6c32add";
   #   hash = "sha256-f45NJYaiBLAQ9RmjzEPzI6LBrlj/vdA+ONkdRAzAIjQ=";
   # };
+}
+;
 }

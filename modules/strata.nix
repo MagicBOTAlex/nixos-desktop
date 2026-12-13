@@ -1,4 +1,6 @@
-# Strata local inference server.
+{ ... }:
+{
+  flake.modules.nixos.strata = # Strata local inference server.
 #
 # Runs the Strata Terminal (official prebuilt release) as a system service so
 # Qwen4-35B-A3B "Balanced" is served on boot. The engine and the model files are
@@ -277,4 +279,6 @@ in
       };
     };
   };
+}
+;
 }

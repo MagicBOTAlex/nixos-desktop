@@ -1,4 +1,6 @@
-{ config, pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.kubernetes = { config, pkgs, ... }:
 let
   kubeMasterIP = "176.23.63.215";
   kubeMasterHostname = "clussy.deprived.dev";
@@ -90,3 +92,5 @@ in
 }
 
 
+;
+}

@@ -1,4 +1,6 @@
-{ pkgs, ... }: {
+{ ... }:
+{
+  flake.modules.nixos.plasma6 = { pkgs, self, ... }: {
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6 = { enable = true; };
@@ -19,7 +21,7 @@
   services.blueman.enable =
     true;
 
-  imports = [ ./../chinese-keyboard.nix ];
+  imports = [ self.modules.nixos.chinese-keyboard ];
 
   environment.systemPackages = with pkgs; [
     kdePackages.kdegraphics-thumbnailers
@@ -27,4 +29,6 @@
     # (pkgs.callPackage ./../customPackages/stl-thumb/package.nix { })
 
   ];
+}
+;
 }

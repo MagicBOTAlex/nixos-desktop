@@ -1,4 +1,6 @@
+{ ... }:
 {
+  flake.modules.nixos.devcam = {
   pkgs,
   ...
 }:
@@ -47,4 +49,6 @@
     # Equivalent to [Install] WantedBy
     wantedBy = [ "multi-user.target" ];
   };
+}
+;
 }

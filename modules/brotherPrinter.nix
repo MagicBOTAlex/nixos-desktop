@@ -1,4 +1,6 @@
-{ pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.brotherPrinter = { pkgs, ... }:
 {
   services.printing.enable = true;
   services.printing.drivers = with pkgs; [
@@ -48,4 +50,6 @@
     20
     21
   ];
+}
+;
 }

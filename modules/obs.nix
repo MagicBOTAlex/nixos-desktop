@@ -1,4 +1,6 @@
-{ config, pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.obs = { config, pkgs, ... }:
 
 {
   environment.systemPackages = [ pkgs.obs-studio ];
@@ -28,4 +30,6 @@
   boot.extraModprobeConfig = ''
     options v4l2loopback exclusive_caps=1,1,1,1,1,1,1,1 video_nr=10,11,12 card_label="WiVRn camera 0,WiVRn camera 1,WiVRn camera 2"
   '';
+}
+;
 }

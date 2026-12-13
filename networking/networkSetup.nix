@@ -1,4 +1,6 @@
-{ pkgs, ... }: {
+{ ... }:
+{
+  flake.modules.nixos.networkSetup = { pkgs, ... }: {
   services.caddy.enable = true;
 
   security.acme.acceptTerms = true;
@@ -6,4 +8,6 @@
   networking.firewall.enable = false;
   systemd.services.NetworkManager-wait-online.enable = false;
 
+}
+;
 }

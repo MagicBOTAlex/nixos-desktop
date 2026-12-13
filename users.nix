@@ -1,4 +1,6 @@
-{ pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.users = { pkgs, ... }:
 {
   users.users.botmain = {
     isNormalUser = true;
@@ -89,4 +91,6 @@
   security.sudo.extraConfig = ''
     Defaults        timestamp_timeout=300
   '';
+}
+;
 }

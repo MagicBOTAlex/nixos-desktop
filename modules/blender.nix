@@ -1,4 +1,6 @@
-{ pkgs, lib, ... }:
+{ ... }:
+{
+  flake.modules.nixos.blender = { pkgs, lib, ... }:
 let
   toggles = import ./../toggles.nix;
   
@@ -26,4 +28,6 @@ in
   systemd.tmpfiles.rules = [
     "L+ /home/botmain/.config/blender/${blenderMajorMinor}/scripts/addons/ST2 - - - - ${st2-addon}"
   ];
+}
+;
 }

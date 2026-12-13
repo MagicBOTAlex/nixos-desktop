@@ -1,6 +1,8 @@
-{pkgs, ... } : {
+{ ... }:
+{
+  flake.modules.nixos.caddy = { pkgs, self, ... }: {
   imports = [
-    ./networkSetup.nix
+    self.modules.nixos.networkSetup
   ];
 
   services.caddy.virtualHosts."immich.deprived.dev" = {
@@ -132,4 +134,6 @@ services.caddy.virtualHosts."spotify.playing.deprived.dev" = {
         reverse_proxy * 127.0.0.1:7444
     ''; 
   };
+}
+;
 }

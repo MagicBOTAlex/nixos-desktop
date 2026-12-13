@@ -1,4 +1,6 @@
-{ pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.rust = { pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     rustup
@@ -43,4 +45,6 @@
     cmake
     ninja
   ];
+}
+;
 }

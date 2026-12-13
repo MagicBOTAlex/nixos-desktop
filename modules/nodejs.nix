@@ -1,4 +1,6 @@
-{ pkgs, ... }:
+{ ... }:
+{
+  flake.modules.nixos.nodejs = { pkgs, ... }:
 {
   environment.systemPackages = with pkgs; [
     nodejs_24
@@ -6,4 +8,6 @@
     # nodePackages.serve
     serve
   ];
+}
+;
 }
