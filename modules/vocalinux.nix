@@ -65,12 +65,21 @@
         command = "${inputs.vocalinux.packages.${pkgs.stdenv.hostPlatform.system}.vocalinux}/bin/vocalinux --toggle";
       };
 
-      # Seed the config only when absent: vocalinux rewrites config.json when
-      # settings change, and a store symlink would make those saves fail.
+      # Seed the config when absent; when present, keep the user's settings and
+      # only enforce the keys this module depends on. vocalinux rewrites the
+      # file on save, so it must stay a real file (not a store symlink).
       home.activation.vocalinuxSeedConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         run mkdir -p "$HOME/.config/vocalinux"
         if [ ! -e "$HOME/.config/vocalinux/config.json" ]; then
           run cp ${voiceConfigFile} "$HOME/.config/vocalinux/config.json"
+        else
+          run ${pkgs.jq}/bin/jq \
+            '.shortcuts.disable_internal_hotkey = true
+             | .shortcuts.mode = "toggle"
+             | .text_injection.backend = "ydotool"
+             | .general.autostart = true' \
+            "$HOME/.config/vocalinux/config.json" > "$HOME/.config/vocalinux/config.json.tmp"
+          run mv "$HOME/.config/vocalinux/config.json.tmp" "$HOME/.config/vocalinux/config.json"
         fi
       '';
     };
