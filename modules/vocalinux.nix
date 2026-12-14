@@ -65,6 +65,22 @@
         command = "${inputs.vocalinux.packages.${pkgs.stdenv.hostPlatform.system}.vocalinux}/bin/vocalinux --toggle";
       };
 
+      # The tray app must be running for `vocalinux --toggle` to answer over
+      # D-Bus. The app's own general.autostart flag only writes an autostart
+      # entry after its first run, so provide the entry here instead.
+      xdg.configFile."autostart/vocalinux.desktop".text = ''
+        [Desktop Entry]
+        Type=Application
+        Name=Vocalinux Dictation
+        Comment=Local offline voice dictation
+        Exec=${inputs.vocalinux.packages.${pkgs.stdenv.hostPlatform.system}.vocalinux}/bin/vocalinux --start-minimized
+        Icon=vocalinux
+        Terminal=false
+        Categories=Utility;Accessibility;
+        StartupNotify=false
+        X-GNOME-Autostart-enabled=true
+      '';
+
       # Seed the config when absent; when present, keep the user's settings and
       # only enforce the keys this module depends on. vocalinux rewrites the
       # file on save, so it must stay a real file (not a store symlink).
