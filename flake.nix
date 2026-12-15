@@ -67,6 +67,8 @@
       url = "github:MagicBOTAlex/semantra";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    stickc2-dictation.url = "github:MagicBOTAlex/stickc2-dictation";
   };
 
   outputs =

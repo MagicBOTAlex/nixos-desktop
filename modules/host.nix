@@ -50,6 +50,7 @@
       self.modules.nixos.brotherPrinter
       self.modules.nixos.ydotool
       self.modules.nixos.vocalinux
+      self.modules.nixos.stickc2-dictation
       self.modules.nixos.rust
       self.modules.nixos.chinese-keyboard
       self.modules.nixos.notify
@@ -77,6 +78,7 @@
       # flake-provided NixOS modules
       inputs.spicetify-nix.nixosModules.default
       inputs.impermanence.nixosModules.impermanence
+      inputs.stickc2-dictation.nixosModules.default
       inputs.home-manager.nixosModules.default
       inputs.microvm.nixosModules.host
       inputs.chaotic.nixosModules.default
