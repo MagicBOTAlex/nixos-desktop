@@ -20,8 +20,8 @@
         self.modules.homeManager.firefox
         self.modules.homeManager.steam
 
-        # Alt+D dictation (vocalinux)
-        self.modules.homeManager.vocalinux
+        # Alt+D dictation (vocalrust)
+        self.modules.homeManager.vocalrust
 
         # Do not disable under here =========================== Disable in toggles.nix
         # self.modules.homeManager.vr

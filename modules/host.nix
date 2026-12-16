@@ -51,7 +51,7 @@
       self.modules.nixos.nrf
       self.modules.nixos.brotherPrinter
       self.modules.nixos.ydotool
-      self.modules.nixos.vocalinux
+      self.modules.nixos.vocalrust
       self.modules.nixos.stickc2-dictation
       self.modules.nixos.rust
       self.modules.nixos.chinese-keyboard
@@ -91,7 +91,7 @@
       inputs.minegrub-world-sel-theme.nixosModules.default
       inputs.nix-index-database.nixosModules.nix-index
       inputs.nixpkgs-xr.nixosModules.nixpkgs-xr
-      inputs.vocalinux.nixosModules.vocalinux
+      inputs.vocalrust.nixosModules.default
       { programs.nix-index-database.comma.enable = true; }
     ];
   };

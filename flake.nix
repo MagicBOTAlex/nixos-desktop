@@ -63,6 +63,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    vocalrust = {
+      url = "github:MagicBOTAlex/vocalrust";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     semantra = {
       url = "github:MagicBOTAlex/semantra";
       inputs.nixpkgs.follows = "nixpkgs";

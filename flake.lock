@@ -797,7 +797,8 @@
         "semantra": "semantra",
         "spicetify-nix": "spicetify-nix",
         "stickc2-dictation": "stickc2-dictation",
-        "vocalinux": "vocalinux"
+        "vocalinux": "vocalinux",
+        "vocalrust": "vocalrust"
       }
     },
     "semantra": {
@@ -986,6 +987,26 @@
       "original": {
         "owner": "VocaHQ",
         "repo": "vocalinux",
+        "type": "github"
+      }
+    },
+    "vocalrust": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797445391,
+        "narHash": "sha256-0O25jGzAqdqcXtnoTv6zmu6tFqFCknPTyZexgnt8snA=",
+        "owner": "MagicBOTAlex",
+        "repo": "vocalrust",
+        "rev": "c99b4093847d6a57882d33477d5b7f23b1d90e36",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MagicBOTAlex",
+        "repo": "vocalrust",
         "type": "github"
       }
     }
