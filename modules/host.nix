@@ -20,6 +20,7 @@
       self.modules.nixos.hardware-configuration
       self.modules.nixos.aliases
       self.modules.nixos.docker
+      self.modules.nixos.high-kube
       self.modules.nixos.overlays
       self.modules.nixos.programs
       self.modules.nixos.users
