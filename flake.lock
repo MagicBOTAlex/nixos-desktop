@@ -860,11 +860,11 @@
         "nixpkgs": "nixpkgs_11"
       },
       "locked": {
-        "lastModified": 1797429046,
-        "narHash": "sha256-BkaFEUcM4e9uO1rSWJG8Eq8znE/5UI2VGtj4LAM15Zo=",
+        "lastModified": 1797429482,
+        "narHash": "sha256-xoO8krBHqeQ+pJ1aTeGeV3lY8H+Wl11yufWaHgwi2z8=",
         "owner": "MagicBOTAlex",
         "repo": "stickc2-dictation",
-        "rev": "03d49785e9a4e74cc2ecb5baed6b44ea3d38919a",
+        "rev": "7ea00b6cd3e18b2839b06baa6531ba5a5d210744",
         "type": "github"
       },
       "original": {
