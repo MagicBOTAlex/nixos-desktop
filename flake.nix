@@ -64,7 +64,9 @@
     };
 
     vocalrust = {
-      url = "github:MagicBOTAlex/vocalrust";
+      # The GitHub repository is private for now. When it is public again:
+      # url = "github:MagicBOTAlex/vocalrust";
+      url = "git+file:///home/botmain/vocalrust?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

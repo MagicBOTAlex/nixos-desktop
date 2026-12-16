@@ -997,17 +997,18 @@
         ]
       },
       "locked": {
-        "lastModified": 1797445391,
-        "narHash": "sha256-0O25jGzAqdqcXtnoTv6zmu6tFqFCknPTyZexgnt8snA=",
-        "owner": "MagicBOTAlex",
-        "repo": "vocalrust",
-        "rev": "c99b4093847d6a57882d33477d5b7f23b1d90e36",
-        "type": "github"
+        "lastModified": 1797446119,
+        "narHash": "sha256-xDGWe8EHsLpfnMiQjayRw0xT00Fx3lvNdA5vCdLCSKI=",
+        "ref": "main",
+        "rev": "8d48baffd9a2465554a5932274ebeefa623c8883",
+        "revCount": 5,
+        "type": "git",
+        "url": "file:///home/botmain/vocalrust"
       },
       "original": {
-        "owner": "MagicBOTAlex",
-        "repo": "vocalrust",
-        "type": "github"
+        "ref": "main",
+        "type": "git",
+        "url": "file:///home/botmain/vocalrust"
       }
     }
   },
