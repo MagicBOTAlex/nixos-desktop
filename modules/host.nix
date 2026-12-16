@@ -70,6 +70,7 @@
 
       # audio / input helpers
       self.modules.nixos.notch-therapy
+      self.modules.nixos.spotify-idle-close
 
       # do not disable under here ============== disable in toggles.nix
       self.modules.nixos.vr
