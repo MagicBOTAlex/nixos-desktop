@@ -997,11 +997,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797446119,
-        "narHash": "sha256-xDGWe8EHsLpfnMiQjayRw0xT00Fx3lvNdA5vCdLCSKI=",
+        "lastModified": 1797446760,
+        "narHash": "sha256-VTUzB2BdnQPZfgsUHlFw5xARxGpIzEaOWXR7vg8qOfs=",
         "ref": "main",
-        "rev": "8d48baffd9a2465554a5932274ebeefa623c8883",
-        "revCount": 5,
+        "rev": "1322e972768a2b309b3fe1676bc8a1d374ada6bc",
+        "revCount": 6,
         "type": "git",
         "url": "file:///home/botmain/vocalrust"
       },
