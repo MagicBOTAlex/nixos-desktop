@@ -55,6 +55,12 @@
           max_items = 10;
           persist = false;
         };
+        advanced = {
+          # whisper.cpp Vulkan device index (ggml order): 0 = RTX 4080 SUPER,
+          # 1 = GTX 1660 SUPER, 2 = AMD iGPU. Keep the dictation model off the
+          # primary GPU.
+          whispercpp_gpu_device = 1;
+        };
       };
       voiceConfigFile = pkgs.writeText "vocalinux-config.json" (builtins.toJSON voiceSettings);
     in
@@ -93,7 +99,8 @@
             '.shortcuts.disable_internal_hotkey = true
              | .shortcuts.mode = "toggle"
              | .text_injection.backend = "ydotool"
-             | .general.autostart = true' \
+             | .general.autostart = true
+             | .advanced.whispercpp_gpu_device = 1' \
             "$HOME/.config/vocalinux/config.json" > "$HOME/.config/vocalinux/config.json.tmp"
           run mv "$HOME/.config/vocalinux/config.json.tmp" "$HOME/.config/vocalinux/config.json"
         fi
